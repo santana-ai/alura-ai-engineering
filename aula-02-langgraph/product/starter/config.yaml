@@ -1,6 +1,7 @@
 model:
-  name: gpt-4o-mini
+  name: gpt-6-luna
   temperature: 0
+  reasoning_effort: none
 
 agent:
   system_prompt: >-

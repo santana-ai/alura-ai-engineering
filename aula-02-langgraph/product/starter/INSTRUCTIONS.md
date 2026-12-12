@@ -9,7 +9,7 @@ mensagem vai.
 
 ## TODOs
 
-1. **`classify(state)`**: monte um `ChatOpenAI` a partir do `config.yaml` (mesmo padrão de `agent.py`),
+1. **`classify(state)`**: monte um `ChatOpenAI` a partir do `config.yaml` (mesmo padrão e mesmos parâmetros de `agent.py`, incluindo `reasoning_effort` e `use_responses_api=False`),
    aplique `with_structured_output(IntentClassification)` e classifique a última mensagem do paciente
    (junto com `CLASSIFIER_INSTRUCTION`), devolvendo `{"intent": ...}`.
 2. **`route_by_intent(state)`**: devolva `state["intent"]`, o valor que o `add_conditional_edges` vai usar

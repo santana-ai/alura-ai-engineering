@@ -43,7 +43,8 @@ def check_urgency_flags(state: TriageState) -> dict:
 
 
 def classify(state: TriageState) -> dict:
-    # TODO: monte um ChatOpenAI a partir do config.yaml, aplique with_structured_output(IntentClassification)
+    # TODO: monte um ChatOpenAI a partir do config.yaml, com os mesmos parâmetros de agent.py (name, temperature,
+    # reasoning_effort e use_responses_api=False), aplique with_structured_output(IntentClassification)
     # e classifique a última mensagem do paciente (junto com CLASSIFIER_INSTRUCTION), devolvendo {"intent": ...}
     raise NotImplementedError
 

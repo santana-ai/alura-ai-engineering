@@ -51,6 +51,8 @@ def classify(state: TriageState, config: RunnableConfig) -> dict:
     model = ChatOpenAI(
         model=classifier_config["model"]["name"],
         temperature=classifier_config["model"]["temperature"],
+        reasoning_effort=classifier_config["model"]["reasoning_effort"],
+        use_responses_api=False,  # mantém .content como texto nas versões novas do langchain-openai
     )
     classifier = model.with_structured_output(IntentClassification)
     system_message = SystemMessage(classifier_config["system_prompt"])
@@ -67,6 +69,8 @@ def assistant(state: TriageState, config: RunnableConfig, runtime: Runtime[Clini
     # model = ChatOpenAI(
     #     model=assistant_config["model"]["name"],
     #     temperature=assistant_config["model"]["temperature"],
+    #     reasoning_effort=assistant_config["model"]["reasoning_effort"],
+    #     use_responses_api=False,  # mantém .content como texto nas versões novas do langchain-openai
     # )
     # # TODO: monte a lista de middleware do agente (PII de email, PII de CPF com detect_cpf,
     # # PatientAccessGuardrail, retry_tool, HumanInTheLoopMiddleware com APPROVAL_POLICY)

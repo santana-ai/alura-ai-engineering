@@ -10,7 +10,7 @@ implementar: descomente o bloco, substitua cada `...` pelo valor pedido no `# TO
 
 `app.py` já carrega `config.yaml` e monta o `config` que chega em todo nó via `config: RunnableConfig` — o
 mesmo formato do YAML, só que dentro de `config["configurable"]`. `config.yaml` tem uma seção `assistant:` e
-uma `classifier:`, cada uma com `model` (`name`/`temperature`) e `system_prompt`; pra acessá-las dentro de
+uma `classifier:`, cada uma com `model` (`name`/`temperature`/`reasoning_effort`) e `system_prompt`; pra acessá-las dentro de
 um nó, comece sempre por `config["configurable"]`.
 
 Exemplo, pra `classifier_config` dentro de `classify`:
@@ -18,10 +18,12 @@ Exemplo, pra `classifier_config` dentro de `classify`:
 classifier_config = config["configurable"]["classifier"]
 ```
 
-A partir daí, `classifier_config["model"]["name"]` e `classifier_config["model"]["temperature"]` alimentam
-o `ChatOpenAI`. Em `classify`, preencha:
+A partir daí, `classifier_config["model"]["name"]`, `classifier_config["model"]["temperature"]` e
+`classifier_config["model"]["reasoning_effort"]` alimentam o `ChatOpenAI`. Em `classify`, preencha:
 - `classifier_config`, como no exemplo acima;
-- `model`, um `ChatOpenAI(model=..., temperature=...)` com os dois campos de `classifier_config["model"]`.
+- `model`, um `ChatOpenAI(model=..., temperature=..., reasoning_effort=..., use_responses_api=False)`, com os três
+  campos de `classifier_config["model"]`. O `gpt-6-luna` é um modelo de raciocínio: `temperature=0` só é aceito
+  junto com `reasoning_effort="none"`, e `use_responses_api=False` mantém `.content` como texto.
 
 Em `assistant`, o mesmo padrão, trocando `classifier` por `assistant`:
 - `assistant_config`, a partir de `config["configurable"]["assistant"]`;

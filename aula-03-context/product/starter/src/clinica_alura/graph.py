@@ -47,7 +47,7 @@ class IntentClassification(BaseModel):
 def classify(state: TriageState, config: RunnableConfig) -> dict:
     # # TODO: monte classifier_config a partir do dicionário RunnableConfig
     # classifier_config = ...
-    # # TODO: monte model, um ChatOpenAI
+    # # TODO: monte model, um ChatOpenAI com name, temperature e reasoning_effort de classifier_config["model"] e use_responses_api=False
     # model = ...
     # classifier = model.with_structured_output(IntentClassification)
     # system_message = SystemMessage(classifier_config["system_prompt"])
@@ -63,7 +63,7 @@ def route_by_intent(state: TriageState) -> str:
 def assistant(state: TriageState, config: RunnableConfig, runtime: Runtime[ClinicContext]) -> dict:
     # # TODO: monte assistant_config a partir do dicionário RunnableConfig
     # assistant_config = ...
-    # # TODO: monte model, um ChatOpenAI
+    # # TODO: monte model, um ChatOpenAI com name, temperature e reasoning_effort de assistant_config["model"] e use_responses_api=False
     # model = ...
     # # TODO: monte agent, um create_agent
     # agent = ...

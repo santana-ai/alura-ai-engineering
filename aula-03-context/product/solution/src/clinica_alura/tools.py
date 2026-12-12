@@ -57,7 +57,7 @@ def get_patient_record(runtime: ToolRuntime[ClinicContext]) -> str:
 
 @tool
 def lookup_policy(topic: str) -> str:
-    """Consulta as políticas da Clínica Alura por tema (ex.: 'convênio', 'exame de sangue')."""
+    """Consulta as políticas da Clínica Alura. Passe em `topic` uma única palavra-chave do assunto, sem artigos nem preposições (ex.: 'convênio', 'cancelamento', 'sangue')."""
     rows = query("SELECT text FROM policies WHERE topic LIKE ?", (f"%{topic}%",))
     return "\n".join(row["text"] for row in rows) or "Nenhuma política encontrada para esse tema."
 
